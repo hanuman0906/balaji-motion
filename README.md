@@ -1,0 +1,69 @@
+# Balaji Defence — motion redesign (concept)
+
+A simple, interactive, motion-graphics redesign of <https://www.balajidefence.in/>.
+Built with **Next.js** (App Router, static export), **GSAP + ScrollTrigger**, **Lenis** smooth scroll and one light **Three.js** hero scene.
+
+Live: <https://hanuman0906.github.io/balaji-motion/>
+
+## Content
+
+All text (company name, services, about, stats, contact details, hours, testimonials) is copied from the live balajidefence.in — nothing invented. See `lib/content.ts`.
+The logo is Balaji's own. Photos are **placeholder slots** (see below).
+
+> The testimonials (Rajesh Kumar, Suresh Patil, Anil Sharma) and the percentage bars (95 / 90 / 98 / 92) come straight from the original site but look like template placeholders — confirm them with the client, or delete `testimonials` / `whyUs.metrics` in `lib/content.ts`.
+
+## Motion features
+
+- Hero: word-by-word headline reveal, rotating service phrase, Three.js wireframe gears (mouse + scroll reactive; DPR capped at 1.5; pauses off-screen and in hidden tabs; single static frame under reduced motion)
+- Lenis smooth scrolling + smooth anchor navigation, scroll progress bar
+- Scroll-triggered text/section reveals, image reveal masks, parallax bands
+- Velocity-reactive services marquee
+- Pinned horizontal services showcase (desktop); native swipe carousel on mobile
+- Animated counters and bars, filterable gallery with animated transitions
+- Magnetic buttons (mouse devices), hover micro-interactions, animated mobile menu
+- Respects `prefers-reduced-motion` (no Lenis, no animations, content just shown)
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:3000/balaji-motion/
+npm run build      # static site in ./out
+```
+
+## Replacing the images
+
+Every picture on the site is an **image slot** defined in one file: [`content/images.ts`](content/images.ts).
+Drop a file with the listed name into `public/images/` and rebuild/push. Until the file exists a styled placeholder is shown automatically (and no broken-image requests are made).
+To use another name or format (`.webp`, `.png`), edit that slot's `src` in `content/images.ts`.
+
+| Slot | File to add | Size (px) | Where it appears |
+|---|---|---|---|
+| `hero-bg` | `public/images/hero-bg.jpg` | 1920 × 1080 | Hero background, behind the 3D gears (kept dark, low-contrast works best) |
+| `about-workshop` | `public/images/about-workshop.jpg` | 1200 × 1380 | About section, tall frame with reveal mask |
+| `service-laser` | `public/images/service-laser.jpg` | 1200 × 930 | Services carousel card 1 |
+| `service-bending` | `public/images/service-bending.jpg` | 1200 × 930 | Services carousel card 2 |
+| `service-fabrication` | `public/images/service-fabrication.jpg` | 1200 × 930 | Services carousel card 3 |
+| `service-welding` | `public/images/service-welding.jpg` | 1200 × 930 | Services carousel card 4 |
+| `service-machining` | `public/images/service-machining.jpg` | 1200 × 930 | Services carousel card 5 |
+| `service-defence` | `public/images/service-defence.jpg` | 1200 × 930 | Services carousel card 6 |
+| `band-machining` | `public/images/band-machining.jpg` | 2000 × 1200 | Full-width parallax band (“High-tolerance components…”) |
+| `gallery-01` | `public/images/gallery-01.jpg` | 1200 × 1200 | Gallery 1 — Precision Laser Cutting (large tile) |
+| `gallery-02` | `public/images/gallery-02.jpg` | 1200 × 1200 | Gallery 2 — CNC Bending Operations |
+| `gallery-03` | `public/images/gallery-03.jpg` | 1200 × 1200 | Gallery 3 — Heavy Steel Fabrication |
+| `gallery-04` | `public/images/gallery-04.jpg` | 1200 × 1200 | Gallery 4 — Expert Welding Work |
+| `gallery-05` | `public/images/gallery-05.jpg` | 1200 × 1200 | Gallery 5 — CNC Machining Process |
+| `gallery-06` | `public/images/gallery-06.jpg` | 1200 × 1200 | Gallery 6 — Defence Component Assembly (large tile) |
+| `gallery-07` | `public/images/gallery-07.jpg` | 1200 × 1200 | Gallery 7 — Metal Sheet Processing |
+| `gallery-08` | `public/images/gallery-08.jpg` | 1200 × 1200 | Gallery 8 — Industrial Fabrication |
+| `why-bg` | `public/images/why-bg.jpg` | 1920 × 1080 | “Why Choose Us” section background (dimmed behind the numbers) |
+
+Tips: use JPG/WebP, keep each file under ~400 KB (≈ 1600px wide is plenty), and keep subjects centred — frames are cropped with `object-fit: cover` and parallax moves them slightly.
+
+Balaji's own photos from balajidefence.in are saved in `public/images/balaji-originals/` (not used by default). To use one, point a slot at it, e.g. `src: "/images/balaji-originals/welding-1.jpg"`.
+
+## Deploy (GitHub Pages)
+
+`.github/workflows/deploy.yml` builds `out/` and deploys it with GitHub Actions on every push to `main`.
+In the repo: **Settings → Pages → Source: GitHub Actions**.
+The site is served from `/balaji-motion`, set via `basePath`/`assetPrefix` in `next.config.ts` — change `BASE` there if the repo is renamed or a custom domain is used (then set it to `""`).

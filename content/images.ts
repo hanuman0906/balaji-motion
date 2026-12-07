@@ -1,0 +1,51 @@
+/* ─────────────────────────────────────────────────────────────────────
+   IMAGE SLOTS — the one file to edit when you have real photos.
+
+   1. Drop a file into  public/images/  using the file name below
+      (e.g. public/images/gallery-01.jpg).
+   2. That's it. Until the file exists, a styled placeholder is shown.
+
+   To use a different name or format (.webp/.png), just change `src`.
+   Balaji's own photos from balajidefence.in are saved in
+   public/images/balaji-originals/ — point any slot at them if you like,
+   e.g. src: "/images/balaji-originals/welding-1.jpg".
+   ───────────────────────────────────────────────────────────────────── */
+
+export type ImageSlot = {
+  /** path under /public (no basePath — it is added automatically) */
+  src: string;
+  /** recommended size in px (w × h) — shown on the placeholder */
+  size: [number, number];
+  /** label on the placeholder */
+  label: string;
+  /** where it appears (used in the README table) */
+  where: string;
+};
+
+export const images = {
+  "hero-bg": { src: "/images/hero-bg.jpg", size: [1920, 1080], label: "Hero image", where: "Hero background, behind the 3D gears (kept dark, low-contrast works best)" },
+
+  "about-workshop": { src: "/images/about-workshop.jpg", size: [1200, 1380], label: "Workshop image", where: "About section, tall frame with reveal mask" },
+
+  "service-laser": { src: "/images/service-laser.jpg", size: [1200, 930], label: "Laser Cutting", where: "Services carousel card 1" },
+  "service-bending": { src: "/images/service-bending.jpg", size: [1200, 930], label: "CNC Bending", where: "Services carousel card 2" },
+  "service-fabrication": { src: "/images/service-fabrication.jpg", size: [1200, 930], label: "Fabrication", where: "Services carousel card 3" },
+  "service-welding": { src: "/images/service-welding.jpg", size: [1200, 930], label: "Welding", where: "Services carousel card 4" },
+  "service-machining": { src: "/images/service-machining.jpg", size: [1200, 930], label: "Machining", where: "Services carousel card 5" },
+  "service-defence": { src: "/images/service-defence.jpg", size: [1200, 930], label: "Defence Components", where: "Services carousel card 6" },
+
+  "band-machining": { src: "/images/band-machining.jpg", size: [2000, 1200], label: "Machining image", where: "Full-width parallax band (“High-tolerance components…”)" },
+
+  "gallery-01": { src: "/images/gallery-01.jpg", size: [1200, 1200], label: "Project image", where: "Gallery 1 — Precision Laser Cutting (large tile)" },
+  "gallery-02": { src: "/images/gallery-02.jpg", size: [1200, 1200], label: "Project image", where: "Gallery 2 — CNC Bending Operations" },
+  "gallery-03": { src: "/images/gallery-03.jpg", size: [1200, 1200], label: "Project image", where: "Gallery 3 — Heavy Steel Fabrication" },
+  "gallery-04": { src: "/images/gallery-04.jpg", size: [1200, 1200], label: "Project image", where: "Gallery 4 — Expert Welding Work" },
+  "gallery-05": { src: "/images/gallery-05.jpg", size: [1200, 1200], label: "Project image", where: "Gallery 5 — CNC Machining Process" },
+  "gallery-06": { src: "/images/gallery-06.jpg", size: [1200, 1200], label: "Project image", where: "Gallery 6 — Defence Component Assembly (large tile)" },
+  "gallery-07": { src: "/images/gallery-07.jpg", size: [1200, 1200], label: "Project image", where: "Gallery 7 — Metal Sheet Processing" },
+  "gallery-08": { src: "/images/gallery-08.jpg", size: [1200, 1200], label: "Project image", where: "Gallery 8 — Industrial Fabrication" },
+
+  "why-bg": { src: "/images/why-bg.jpg", size: [1920, 1080], label: "Background image", where: "“Why Choose Us” section background (dimmed behind the numbers)" },
+} satisfies Record<string, ImageSlot>;
+
+export type SlotName = keyof typeof images;
