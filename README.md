@@ -20,6 +20,7 @@ The logo is Balaji's own. Photos are **placeholder slots** (see below).
 - Velocity-reactive services marquee
 - Pinned horizontal services showcase (desktop); native swipe carousel on mobile
 - Animated counters and bars, filterable gallery with animated transitions
+- “Meet the Owner” card: 3D tilt that follows the mouse with a glare, photo/frame parallax depth, animated orange border, orbit rings echoing the hero gears, mask reveal + light sweep on scroll; gentle float and drag-to-tilt on touch
 - Magnetic buttons (mouse devices), hover micro-interactions, animated mobile menu
 - Respects `prefers-reduced-motion` (no Lenis, no animations, content just shown)
 
@@ -41,6 +42,7 @@ To use another name or format (`.webp`, `.png`), edit that slot's `src` in `cont
 |---|---|---|---|
 | `hero-bg` | `public/images/hero-bg.jpg` | 1920 × 1080 | Hero background, behind the 3D gears (kept dark, low-contrast works best) |
 | `about-workshop` | `public/images/about-workshop.jpg` | 1200 × 1380 | About section, tall frame with reveal mask |
+| `owner-love-sangha` | `public/images/owner-love-sangha.jpg` | 1024 × 644 | “Meet the Owner” card (Love Sangha) — shown in a 4:4.5 portrait crop, so keep the face centred |
 | `service-laser` | `public/images/service-laser.jpg` | 1200 × 930 | Services carousel card 1 |
 | `service-bending` | `public/images/service-bending.jpg` | 1200 × 930 | Services carousel card 2 |
 | `service-fabrication` | `public/images/service-fabrication.jpg` | 1200 × 930 | Services carousel card 3 |

@@ -20,12 +20,16 @@ export type ImageSlot = {
   label: string;
   /** where it appears (used in the README table) */
   where: string;
+  /** optional CSS object-position for the crop, e.g. "50% 20%" (keep the face in frame) */
+  position?: string;
 };
 
 export const images = {
   "hero-bg": { src: "/images/hero-bg.jpg", size: [1920, 1080], label: "Hero image", where: "Hero background, behind the 3D gears (kept dark, low-contrast works best)" },
 
   "about-workshop": { src: "/images/about-workshop.jpg", size: [1200, 1380], label: "Workshop image", where: "About section, tall frame with reveal mask" },
+
+  "owner-love-sangha": { src: "/images/owner-love-sangha.jpg", size: [1024, 644], label: "Owner portrait", where: "“Meet the Owner” card (Love Sangha) — shown in a 4:4.5 portrait crop, so keep the face centred", position: "50% 22%" },
 
   "service-laser": { src: "/images/service-laser.jpg", size: [1200, 930], label: "Laser Cutting", where: "Services carousel card 1" },
   "service-bending": { src: "/images/service-bending.jpg", size: [1200, 930], label: "CNC Bending", where: "Services carousel card 2" },

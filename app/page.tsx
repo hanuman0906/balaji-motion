@@ -4,6 +4,7 @@ import Split from "@/components/Split";
 import Slot from "@/components/Slot";
 import Gallery from "@/components/Gallery";
 import EnquiryForm from "@/components/EnquiryForm";
+import OwnerCard from "@/components/OwnerCard";
 import HeroSceneLoader from "@/components/HeroSceneLoader";
 import { about, company, contact, heroPhrases, nav, services, testimonials, whyUs, asset } from "@/lib/content";
 
@@ -80,6 +81,9 @@ export default function Page() {
             </div>
           </div>
         </section>
+
+        {/* ───────── OWNER ───────── */}
+        <OwnerCard />
 
         {/* ───────── SERVICES · pinned horizontal ───────── */}
         <section className="h-section" id="services">

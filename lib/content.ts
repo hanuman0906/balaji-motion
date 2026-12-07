@@ -95,3 +95,10 @@ export const nav = [
   { href: "#testimonials", label: "Testimonials" },
   { href: "#contact", label: "Contact" },
 ];
+
+// Owner: name + title are given by the client; the email is on the original site.
+// No bio text exists on balajidefence.in, so none is written here.
+export const owner = {
+  name: "Love Sangha",
+  title: "Owner, Balaji Defence Engineering Solutions",
+};

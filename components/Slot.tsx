@@ -35,7 +35,7 @@ export default function Slot({ name, alt = "", eager, showLabel = true }: { name
         </div>
         {ok && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img ref={ref} src={asset(cfg.src)} alt={alt} width={cfg.size[0]} height={cfg.size[1]} loading={eager ? "eager" : "lazy"} decoding="async" onError={() => setOk(false)} />
+          <img ref={ref} src={asset(cfg.src)} alt={alt} width={cfg.size[0]} height={cfg.size[1]} loading={eager ? "eager" : "lazy"} decoding="async" onError={() => setOk(false)} style={"position" in cfg ? { objectPosition: cfg.position } : undefined} />
         )}
       </div>
     </div>
