@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Defence engineering and fabrication in Pune: laser cutting, CNC bending, welding, machining and defence components manufacturing. (Motion redesign concept.)",
 };
 
-export const viewport: Viewport = { themeColor: "#020306", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 
 // Adds the .motion class before first paint so reveal start-states never flash,
 // and never when the visitor prefers reduced motion.

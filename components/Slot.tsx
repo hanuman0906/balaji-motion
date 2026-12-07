@@ -5,7 +5,7 @@ import { asset } from "@/lib/content";
 
 /* Image slot: shows a styled placeholder until the real file exists.
    The file is configured in content/images.ts. */
-export default function Slot({ name, alt = "", eager, showLabel = true }: { name: SlotName; alt?: string; eager?: boolean; showLabel?: boolean }) {
+export default function Slot({ name, alt = "", eager, showLabel = true, fallback }: { name: SlotName; alt?: string; eager?: boolean; showLabel?: boolean; fallback?: React.ReactNode }) {
   const cfg = images[name];
   const ref = useRef<HTMLImageElement>(null);
   const exists = (process.env.NEXT_PUBLIC_IMAGE_FILES ?? "").split(",").includes(cfg.src);
@@ -21,6 +21,7 @@ export default function Slot({ name, alt = "", eager, showLabel = true }: { name
     <div className="slot" data-slot={name}>
       <div className="slot-media">
         <div className="ph" aria-hidden="true">
+          {fallback ? <span className="ph-art">{fallback}</span> : (<>
           <svg className="ph-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <rect x="6" y="9" width="36" height="30" rx="3" />
             <circle cx="17" cy="20" r="3.2" />
@@ -32,6 +33,7 @@ export default function Slot({ name, alt = "", eager, showLabel = true }: { name
               <small>{cfg.size[0]} × {cfg.size[1]} · {name}</small>
             </span>
           )}
+          </>)}
         </div>
         {ok && (
           // eslint-disable-next-line @next/next/no-img-element

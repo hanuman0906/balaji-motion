@@ -4,9 +4,10 @@ import Split from "@/components/Split";
 import Slot from "@/components/Slot";
 import Gallery from "@/components/Gallery";
 import EnquiryForm from "@/components/EnquiryForm";
+import Art from "@/components/Art";
 import OwnerCard from "@/components/OwnerCard";
 import HeroSceneLoader from "@/components/HeroSceneLoader";
-import { about, company, contact, heroPhrases, nav, services, testimonials, whyUs, asset } from "@/lib/content";
+import { about, company, contact, heroPhrases, intro, nav, steps, services, testimonials, whyUs, asset } from "@/lib/content";
 
 const marquee = services.map((s) => s.title);
 
@@ -58,6 +59,20 @@ export default function Page() {
           </div>
         </div>
 
+        {/* ───────── WHAT WE DO ───────── */}
+        <section className="section intro" id="what-we-do">
+          <div className="wrap">
+            <p className="eyebrow" data-reveal>What We Do</p>
+            <h2 className="statement"><Split text={intro.statement} /></h2>
+            <ul className="caps" data-reveal>
+              {intro.capabilities.map((c) => (
+                <li key={c.t}><Art name={c.art} /><span>{c.t}</span></li>
+              ))}
+            </ul>
+            <p className="serving" data-reveal><span className="mono">Serving</span>{intro.serving.map((x) => (<b key={x}>{x}</b>))}</p>
+          </div>
+        </section>
+
         {/* ───────── ABOUT ───────── */}
         <section className="section about" id="about">
           <div className="wrap about-grid">
@@ -98,7 +113,8 @@ export default function Page() {
             <div className="h-track">
               {services.map((s, i) => (
                 <article className="h-card" key={s.id}>
-                  <div className="h-img"><Slot name={s.slot} alt={s.title} showLabel={false} /></div>
+                  <div className="h-img"><Slot name={s.slot} alt={s.title} showLabel={false} fallback={<Art name={s.art} />} />
+                    <span className="art-badge"><Art name={s.art} /></span></div>
                   <div className="h-body">
                     <span className="mono num">0{i + 1}</span>
                     <h3>{s.title}</h3>
@@ -112,6 +128,27 @@ export default function Page() {
                 <span className="btn" data-magnetic>Contact Us</span>
               </a>
             </div>
+          </div>
+        </section>
+
+        {/* ───────── HOW WE WORK ───────── */}
+        <section className="section process" id="process">
+          <div className="wrap">
+            <p className="eyebrow" data-reveal>How We Work</p>
+            <h2 className="h2"><Split text="From enquiry to delivery" /></h2>
+            <ol className="tl">
+              <span className="tl-line" aria-hidden="true"><i /></span>
+              {steps.map((st, i) => (
+                <li className="step" key={st.t}>
+                  <div className="step-art"><Art name={st.art} /></div>
+                  <div className="step-body" data-reveal>
+                    <span className="mono num">Step 0{i + 1}</span>
+                    <h3>{st.t}</h3>
+                    <p>{st.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -131,7 +168,6 @@ export default function Page() {
             <p className="eyebrow" data-reveal>Our Work</p>
             <h2 className="h2"><Split text="Project Gallery" /></h2>
             <Gallery />
-            <p className="fine" data-reveal>Image slots are placeholders — swap in real project photos via content/images.ts.</p>
           </div>
         </section>
 
@@ -223,7 +259,7 @@ export default function Page() {
           <span>© 2026 Balaji Defence Engineering Solutions. All rights reserved.</span>
           <span className="mono">{company.tagline}</span>
         </div>
-        <div className="wrap fine demo-note">Motion redesign concept. Copy from balajidefence.in; image slots are placeholders.</div>
+        <div className="wrap fine demo-note">Motion redesign concept. Copy and project photos from balajidefence.in.</div>
       </footer>
     </>
   );

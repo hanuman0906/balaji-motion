@@ -111,6 +111,20 @@ export default function Motion() {
         gsap.fromTo(el, { scaleX: 0 }, { scaleX: Number(el.dataset.bar) / 100, duration: 1.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } });
       });
 
+      // ---- process timeline: line draws down, steps light up, icons draw on scroll
+      const tline = document.querySelector<HTMLElement>(".tl");
+      if (tline) {
+        gsap.fromTo(".tl-line i", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: tline, start: "top 65%", end: "bottom 60%", scrub: 0.4 } });
+        gsap.utils.toArray<HTMLElement>(".step").forEach((st) => {
+          ScrollTrigger.create({ trigger: st, start: "top 62%", toggleClass: { targets: st, className: "on" } });
+          gsap.fromTo(st.querySelectorAll(".draw"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", stagger: 0.12, scrollTrigger: { trigger: st, start: "top 85%", end: "top 40%", scrub: 0.6 } });
+        });
+      }
+      // capability icons draw in when the strip enters
+      gsap.utils.toArray<HTMLElement>(".caps li").forEach((li, i) => {
+        gsap.fromTo(li.querySelectorAll(".draw"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.3, delay: i * 0.08, ease: "power2.out", scrollTrigger: { trigger: li, start: "top 92%", once: true } });
+      });
+
       // ---- marquee speeds up with scroll velocity
       const marq = gsap.utils.toArray<HTMLElement>(".marquee-track");
       ScrollTrigger.create({

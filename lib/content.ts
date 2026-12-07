@@ -37,15 +37,16 @@ export const about = {
 };
 
 import type { SlotName } from "@/content/images";
+import type { ArtName } from "@/components/Art";
 
-export type Service = { id: string; title: string; text: string; slot: SlotName };
+export type Service = { id: string; title: string; text: string; slot: SlotName; art: ArtName };
 export const services: Service[] = [
-  { id: "laser", title: "Laser Cutting", text: "CNC Laser Cutting is a highly precise and efficient method for cutting various materials using a focused laser beam.", slot: "service-laser" },
-  { id: "bending", title: "CNC Bending", text: "Computer-controlled bending operations for precise angles and complex shapes with consistent quality.", slot: "service-bending" },
-  { id: "fabrication", title: "Fabrication", text: "Metal Fabrication is the process of cutting, bending, and assembling metal materials into custom structures.", slot: "service-fabrication" },
-  { id: "welding", title: "Welding", text: "Expert welding services including MIG, TIG, and arc welding for all types of metals with certified welders.", slot: "service-welding" },
-  { id: "machining", title: "Machining", text: "CNC machining and turning services for high-tolerance components with accuracy to micron levels.", slot: "service-machining" },
-  { id: "defence", title: "Defence Components", text: "Specialized manufacturing of defence-grade components and assemblies meeting military specifications.", slot: "service-defence" },
+  { id: "laser", title: "Laser Cutting", text: "CNC Laser Cutting is a highly precise and efficient method for cutting various materials using a focused laser beam.", slot: "service-laser", art: "laser" },
+  { id: "bending", title: "CNC Bending", text: "Computer-controlled bending operations for precise angles and complex shapes with consistent quality.", slot: "service-bending", art: "bending" },
+  { id: "fabrication", title: "Fabrication", text: "Metal Fabrication is the process of cutting, bending, and assembling metal materials into custom structures.", slot: "service-fabrication", art: "fabrication" },
+  { id: "welding", title: "Welding", text: "Expert welding services including MIG, TIG, and arc welding for all types of metals with certified welders.", slot: "service-welding", art: "weld" },
+  { id: "machining", title: "Machining", text: "CNC machining and turning services for high-tolerance components with accuracy to micron levels.", slot: "service-machining", art: "machining" },
+  { id: "defence", title: "Defence Components", text: "Specialized manufacturing of defence-grade components and assemblies meeting military specifications.", slot: "service-defence", art: "defence" },
 ];
 
 export const galleryFilters = ["All", "Laser Cutting", "CNC Bending", "Fabrication", "Welding", "Machining", "Defence"] as const;
@@ -90,6 +91,7 @@ export const contact = {
 export const nav = [
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
+  { href: "#process", label: "Process" },
   { href: "#gallery", label: "Gallery" },
   { href: "#why-us", label: "Why Us" },
   { href: "#testimonials", label: "Testimonials" },
@@ -102,3 +104,30 @@ export const owner = {
   name: "Love Sangha",
   title: "Owner, Balaji Defence Engineering Solutions",
 };
+
+// Intro / "what we do": every phrase comes from the original site (About text, hero, services, footer).
+export const intro = {
+  statement:
+    "Design and Development, laser cutting, CNC bending and welding assemblies, plus defence component manufacturing, in Pune.",
+  serving: ["Defence", "Industrial fabrication", "Engineering"],
+  capabilities: [
+    { t: "Design and Development", art: "design" },
+    { t: "Laser Cutting", art: "laser" },
+    { t: "CNC Bending", art: "bending" },
+    { t: "Fabrication", art: "fabrication" },
+    { t: "Welding (MIG, TIG, arc)", art: "weld" },
+    { t: "CNC Machining & Turning", art: "machining" },
+    { t: "Defence Components", art: "defence" },
+  ] as { t: string; art: ArtName }[],
+};
+
+// How we work — steps follow the services and promises on the original site only.
+export const steps: { t: string; d: string; art: ArtName }[] = [
+  { t: "Enquiry", d: "Send your enquiry — the team replies within 24 hours with a detailed quote.", art: "enquiry" },
+  { t: "Design / Drawing", d: "Design and Development by a team of qualified & experienced professionals, aiming at cost effective solutions.", art: "design" },
+  { t: "Laser Cutting", d: "CNC laser cutting: a highly precise and efficient method using a focused laser beam.", art: "laser" },
+  { t: "CNC Bending", d: "Computer-controlled bending for precise angles and complex shapes with consistent quality.", art: "bending" },
+  { t: "Fabrication & Welding", d: "Cutting, bending and assembling metal into custom structures, with MIG, TIG and arc welding.", art: "weld" },
+  { t: "Quality Check", d: "Cost-Quality-Time: experience, commitment, innovation and personal service behind every result.", art: "quality" },
+  { t: "Delivery", d: "On-time delivery. Quality. Service. Delivery.", art: "delivery" },
+];
