@@ -30,7 +30,7 @@ export const images = {
 
   "about-workshop": { src: "/images/balaji-originals/fabrication-2.jpg", size: [1200, 1380], label: "Workshop image", where: "About section, tall frame with reveal mask" },
 
-  "owner-love-sangha": { src: "/images/owner-love-sangha.jpg", size: [1024, 644], label: "Owner portrait", where: "“Meet the Owner” card (Love Sangha) — shown in a 4:4.5 portrait crop, so keep the face centred", position: "50% 22%" },
+  "owner-love-sangha": { src: "/images/owner-love-sangha.jpg", size: [1024, 644], label: "Owner portrait", where: "“Meet the Owner” card (Love Sangha) — shown in a 4:4.5 portrait crop, so keep the face centred", position: "48% 30%" },
 
   "service-laser": { src: "/images/balaji-originals/laser-cutting-1.jpg", size: [1200, 930], label: "Laser Cutting", where: "Services carousel card 1" },
   "service-bending": { src: "/images/balaji-originals/cnc-bending-1.jpg", size: [1200, 930], label: "CNC Bending", where: "Services carousel card 2" },
