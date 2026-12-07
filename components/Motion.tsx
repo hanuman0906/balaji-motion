@@ -16,6 +16,7 @@ export default function Motion() {
     const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
     let lenis: Lenis | null = null;
     let tick: ((t: number) => void) | null = null;
+    let offMagnet: (() => void) | null = null;
 
     if (!reduce) {
       lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95, syncTouch: false });
@@ -55,8 +56,9 @@ export default function Motion() {
 
       // ---- hero intro
       const tl = gsap.timeline({ defaults: { ease: "power4.out" }, delay: 0.15 });
-      tl.fromTo(".hero [data-split] .wi", { yPercent: 115, rotate: 4, opacity: 0 }, { yPercent: 0, rotate: 0, opacity: 1, duration: 1.2, stagger: 0.08 })
-        .fromTo(".hero [data-in]", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, "-=0.8")
+      // headline: letter by letter
+      tl.fromTo(".hero [data-split] .wi", { yPercent: 120, rotate: 6, opacity: 0 }, { yPercent: 0, rotate: 0, opacity: 1, duration: 1, stagger: { each: 0.032, from: "start" } })
+        .fromTo(".hero [data-in]", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, "-=0.9")
         .fromTo(".hero-canvas", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 1.8, ease: "power3.out" }, 0);
 
       // rotating phrase (vertical roll)
@@ -154,18 +156,51 @@ export default function Motion() {
         });
       });
 
-      // ---- magnetic micro-interaction (mouse devices only)
+      // ---- magnetic buttons (mouse devices only; skipped above for reduced motion)
+      // Within RADIUS px of a button the button is pulled toward the cursor and its label
+      // moves a little more; leaving the zone springs both back.
       if (fine) {
-        gsap.utils.toArray<HTMLElement>("[data-magnetic]").forEach((el) => {
-          const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3" });
-          const yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3" });
-          el.addEventListener("pointermove", (e) => {
-            const r = el.getBoundingClientRect();
-            xTo((e.clientX - (r.left + r.width / 2)) * 0.28);
-            yTo((e.clientY - (r.top + r.height / 2)) * 0.4);
-          });
-          el.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
+        const RADIUS = 90;
+        const items = gsap.utils.toArray<HTMLElement>("[data-magnetic]").map((el) => {
+          const label = el.querySelector<HTMLElement>(".btn-label");
+          return {
+            el, label, near: false,
+            bx: gsap.quickTo(el, "x", { duration: 0.45, ease: "power3" }),
+            by: gsap.quickTo(el, "y", { duration: 0.45, ease: "power3" }),
+            lx: label ? gsap.quickTo(label, "x", { duration: 0.45, ease: "power3" }) : null,
+            ly: label ? gsap.quickTo(label, "y", { duration: 0.45, ease: "power3" }) : null,
+          };
         });
+        const spring = (m: (typeof items)[number]) => {
+          m.near = false;
+          gsap.to(m.el, { x: 0, y: 0, duration: 1, ease: "elastic.out(1, 0.4)", overwrite: "auto" });
+          if (m.label) gsap.to(m.label, { x: 0, y: 0, duration: 1.1, ease: "elastic.out(1, 0.35)", overwrite: "auto" });
+        };
+        const onMove = (e: PointerEvent) => {
+          for (const m of items) {
+            const r = m.el.getBoundingClientRect();
+            if (r.bottom < -RADIUS || r.top > window.innerHeight + RADIUS) { if (m.near) spring(m); continue; }
+            // centre without the current pull, so the zone does not drift with the button
+            const ox = Number(gsap.getProperty(m.el, "x")) || 0, oy = Number(gsap.getProperty(m.el, "y")) || 0;
+            const cx = r.left - ox + r.width / 2, cy = r.top - oy + r.height / 2;
+            const dx = e.clientX - cx, dy = e.clientY - cy;
+            const inside = Math.abs(dx) < r.width / 2 + RADIUS && Math.abs(dy) < r.height / 2 + RADIUS;
+            if (inside) {
+              m.near = true;
+              m.bx(Math.max(-14, Math.min(14, dx * 0.3)));
+              m.by(Math.max(-10, Math.min(10, dy * 0.3)));
+              m.lx?.(Math.max(-9, Math.min(9, dx * 0.2)));
+              m.ly?.(Math.max(-7, Math.min(7, dy * 0.2)));
+            } else if (m.near) spring(m);
+          }
+        };
+        const onLeaveDoc = () => items.forEach((m) => m.near && spring(m));
+        window.addEventListener("pointermove", onMove, { passive: true });
+        document.documentElement.addEventListener("pointerleave", onLeaveDoc);
+        offMagnet = () => {
+          window.removeEventListener("pointermove", onMove);
+          document.documentElement.removeEventListener("pointerleave", onLeaveDoc);
+        };
       }
     });
 
@@ -178,6 +213,7 @@ export default function Motion() {
       window.clearTimeout(t);
       window.removeEventListener("load", refresh);
       document.removeEventListener("click", onClick);
+      offMagnet?.();
       mm.revert();
       ctx.revert();
       if (tick) gsap.ticker.remove(tick);

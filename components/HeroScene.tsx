@@ -1,9 +1,17 @@
 "use client";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-/* One light Three.js scene: two meshing polished-steel gears and an orange ring.
+gsap.registerPlugin(ScrollTrigger);
+
+/* One light Three.js scene: a polished-steel machined part (toothed flange gear with a turned hub,
+   raised-face rings and a bolt circle) meshing with a small gear, plus an orange ring.
+   - MeshPhysicalMaterial (metalness 1, low roughness, light clearcoat)
+   - a moving key light + a turning environment make the highlights visibly travel
+   - the part keeps turning with scroll (ScrollTrigger scrub over the hero)
    - PBR steel (metalness 1) lit by a procedural RoomEnvironment (no HDRI download)
    - reflections slide as the gears turn and as the pointer moves (env rotation)
    - low-poly extrusions, fake soft contact shadow, DPR capped at 1.5, no shadow maps
@@ -95,8 +103,9 @@ export default function HeroScene() {
     rig.add(tilt);
     scene.add(rig);
 
-    const steel = new THREE.MeshStandardMaterial({ color: 0x9ba1a9, metalness: 1, roughness: 0.26 });
-    const steelDark = new THREE.MeshStandardMaterial({ color: 0x7f858d, metalness: 1, roughness: 0.32 });
+    const steel = new THREE.MeshPhysicalMaterial({ color: 0xaab0b8, metalness: 1, roughness: 0.17, clearcoat: 0.35, clearcoatRoughness: 0.18, envMapIntensity: 1.1 });
+    const steelDark = new THREE.MeshPhysicalMaterial({ color: 0x8a9098, metalness: 1, roughness: 0.24, clearcoat: 0.2, clearcoatRoughness: 0.25 });
+    const steelTurned = new THREE.MeshPhysicalMaterial({ color: 0xc2c7ce, metalness: 1, roughness: 0.12, clearcoat: 0.4, clearcoatRoughness: 0.1 });
     const ORANGE = 0xe46212;
     const big = makeGear(20, 2.5, 0.7, steel, 6, 0.32, 0.55);
     const small = makeGear(11, 1.4, 0.7, steelDark, 5, 0.18, 0.3);
@@ -108,9 +117,30 @@ export default function HeroScene() {
     // the single colour accent: an orange ring + orange hub on the big gear
     const ringMat = new THREE.MeshStandardMaterial({ color: ORANGE, metalness: 0.35, roughness: 0.4, emissive: ORANGE, emissiveIntensity: 0.15 });
     const ring = new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.04, 8, 72), ringMat);
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.9, 20), ringMat);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 1.12, 24), ringMat);
     hub.rotation.x = Math.PI / 2;
     big.add(hub);
+
+    // machined details: turned hub boss (lathe) + raised-face rings on both sides
+    const half: [number, number][] = [[0.36, 0.56], [0.74, 0.56], [0.84, 0.51], [0.84, 0.46], [0.76, 0.44], [0.76, 0.38], [1.3, 0.38], [1.3, 0]];
+    const prof = [...half.map(([r, y]) => new THREE.Vector2(r, y)), ...half.slice(0, -1).reverse().map(([r, y]) => new THREE.Vector2(r, -y))];
+    const boss = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), steelTurned);
+    boss.rotation.x = Math.PI / 2;
+    big.add(boss);
+    for (const z of [-0.4, 0.4]) {
+      for (const r of [1.62, 2.02]) {
+        const rr = new THREE.Mesh(new THREE.TorusGeometry(r, 0.035, 8, 80), steelTurned);
+        rr.position.z = z;
+        big.add(rr);
+      }
+    }
+
+    // moving key light: its highlight slides across the steel as it orbits
+    const key = new THREE.DirectionalLight(0xffffff, 2.6);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.8);
+    rim.position.set(-6, -3, 4);
+    scene.add(rim);
     tilt.add(ring);
 
     // fake soft contact shadow behind the gears (no shadow maps = cheap on phones)
@@ -132,7 +162,8 @@ export default function HeroScene() {
     const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ color: ORANGE, size: 0.07, transparent: true, opacity: 0.85, depthWrite: false }));
     tilt.add(sparks);
 
-    const state = { mx: 0, my: 0, tx: 0, ty: 0, visible: true, raf: 0 };
+    const state = { mx: 0, my: 0, tx: 0, ty: 0, visible: true, raf: 0, p: 0 };
+    let st: ScrollTrigger | null = null;
 
     const layout = () => {
       const w = el.clientWidth, h = el.clientHeight;
@@ -148,14 +179,17 @@ export default function HeroScene() {
       const t = (performance.now() - t0) / 1000;
       state.mx += (state.tx - state.mx) * 0.05;
       state.my += (state.ty - state.my) * 0.05;
-      const sp = Math.min(window.scrollY / Math.max(1, window.innerHeight), 1.5);
-      big.rotation.z = t * 0.18 + sp * 1.2;
-      small.rotation.z = Math.PI / 11 - (t * 0.18 + sp * 1.2) * (20 / 11);
-      ring.rotation.z = -t * 0.06;
+      const sp = state.p; // 0..1 across the hero, scrubbed by ScrollTrigger
+      const spin = t * 0.18 + sp * 4.2;
+      big.rotation.z = spin;
+      small.rotation.z = Math.PI / 11 - spin * (20 / 11);
+      ring.rotation.z = -t * 0.06 - sp * 1.2;
       sparks.rotation.z = t * 0.03;
-      rig.rotation.y = state.mx * 0.5 + sp * 0.35;
-      rig.rotation.x = state.my * 0.3;
-      tilt.position.y = Math.sin(t * 0.6) * 0.08 - sp * 0.6;
+      rig.rotation.y = state.mx * 0.5 + sp * 0.9;
+      rig.rotation.x = state.my * 0.3 + sp * 0.25;
+      tilt.position.y = Math.sin(t * 0.6) * 0.08 - sp * 0.9;
+      const la = t * 0.45 + sp * 5;
+      key.position.set(Math.cos(la) * 7, Math.sin(la * 0.8) * 4 + 2, 5 + Math.sin(la) * 2);
       // sliding reflections: the environment turns with the pointer and the clock
       scene.environmentRotation.y = state.mx * 0.9 + t * 0.12;
       scene.environmentRotation.x = state.my * 0.3;
@@ -175,13 +209,17 @@ export default function HeroScene() {
 
     layout(); ro.observe(el); io.observe(el);
     if (reduce) { frame(); } else {
+      st = ScrollTrigger.create({
+        trigger: el.closest(".hero") || el, start: "top top", end: "bottom top", scrub: 0.8,
+        onUpdate: (self) => { state.p = self.progress; },
+      });
       window.addEventListener("pointermove", onMove, { passive: true });
       document.addEventListener("visibilitychange", onVis);
       start();
     }
 
     return () => {
-      stop(); io.disconnect(); ro.disconnect();
+      stop(); st?.kill(); io.disconnect(); ro.disconnect();
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("visibilitychange", onVis);
       scene.traverse((o) => {

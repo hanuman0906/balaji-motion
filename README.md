@@ -8,7 +8,7 @@ Live: <https://hanuman0906.github.io/balaji-motion/>
 ## Content
 
 All text (company name, services, about, stats, contact details, hours, testimonials) is copied from the live balajidefence.in — nothing invented. See `lib/content.ts`.
-The logo and the About / Services / Gallery photos are Balaji's own, taken from the original site (`public/images/balaji-originals/`). The remaining images (hero background, machining band, Why Us background, owner portrait) are **placeholder slots** (see below).
+The logo and the About / Services / Gallery photos are Balaji's own, taken from the original site (`public/images/balaji-originals/`). The remaining images (hero background, machining band, Why Us background) are **placeholder slots** (see below).
 
 > The testimonials (Rajesh Kumar, Suresh Patil, Anil Sharma) and the percentage bars (95 / 90 / 98 / 92) come straight from the original site but look like template placeholders — confirm them with the client, or delete `testimonials` / `whyUs.metrics` in `lib/content.ts`.
 
@@ -45,7 +45,8 @@ To use another name or format (`.webp`, `.png`), edit that slot's `src` in `cont
 |---|---|---|---|
 | `hero-bg` | `public/images/hero-bg.jpg` | 1920 × 1080 | Hero background, behind the 3D gears (kept dark, low-contrast works best) |
 | `about-workshop` | `public/images/balaji-originals/fabrication-2.jpg` | 1200 × 1380 | About section, tall frame with reveal mask |
-| `owner-love-sangha` | `public/images/owner-love-sangha.jpg` | 1024 × 644 | “Meet the Owner” card (Love Sangha) — shown in a 4:4.5 portrait crop, so keep the face centred |
+| `owner-love-sangha` | `public/images/owner-love-sangha.jpg` | 1024 × 644 | “Meet the Owners” card 1 (Love Sangha) — shown in a 4:4.5 portrait crop, so keep the face centred |
+| `owner-sujata-ingle` | `public/images/owner-sujata-ingle.jpg` | 1024 × 634 | “Meet the Owners” card 2 (Sujata Ingle) — shown in a 4:4.5 portrait crop, so keep the face centred |
 | `service-laser` | `public/images/balaji-originals/laser-cutting-1.jpg` | 1200 × 930 | Services carousel card 1 |
 | `service-bending` | `public/images/balaji-originals/cnc-bending-1.jpg` | 1200 × 930 | Services carousel card 2 |
 | `service-fabrication` | `public/images/balaji-originals/fabrication-1.jpg` | 1200 × 930 | Services carousel card 3 |

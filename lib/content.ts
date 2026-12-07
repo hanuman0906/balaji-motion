@@ -98,12 +98,12 @@ export const nav = [
   { href: "#contact", label: "Contact" },
 ];
 
-// Owner: name + title are given by the client; the email is on the original site.
-// No bio text exists on balajidefence.in, so none is written here.
-export const owner = {
-  name: "Love Sangha",
-  title: "Owner, Balaji Defence Engineering Solutions",
-};
+// Owners: names (and Love Sangha's title) are given by the client. No bio text exists on
+// balajidefence.in, so none is written here. Sujata Ingle is shown by name only.
+export const owners = [
+  { slot: "owner-love-sangha", name: "Love Sangha", title: "Owner, Balaji Defence Engineering Solutions" },
+  { slot: "owner-sujata-ingle", name: "Sujata Ingle", title: "" },
+] as const;
 
 // Intro / "what we do": every phrase comes from the original site (About text, hero, services, footer).
 export const intro = {

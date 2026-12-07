@@ -5,7 +5,7 @@ import Slot from "@/components/Slot";
 import Gallery from "@/components/Gallery";
 import EnquiryForm from "@/components/EnquiryForm";
 import Art from "@/components/Art";
-import OwnerCard from "@/components/OwnerCard";
+import Owners from "@/components/OwnerCard";
 import HeroSceneLoader from "@/components/HeroSceneLoader";
 import { about, company, contact, heroPhrases, intro, nav, steps, services, testimonials, whyUs, asset } from "@/lib/content";
 
@@ -25,10 +25,10 @@ export default function Page() {
           <div className="wrap hero-copy">
             <p className="kicker" data-in><i /> {company.kicker} · Pune</p>
             <p className="welcome" data-in>Welcome To</p>
-            <h1>
-              <Split text="Balaji Defence" />
+            <h1 aria-label="Balaji Defence Engineering Solutions">
+              <Split text="Balaji Defence" chars />
               <br />
-              <Split text="Engineering Solutions" className="dim" />
+              <Split text="Engineering Solutions" className="dim" chars />
             </h1>
             <p className="swap-line" data-in>
               <span className="swap" aria-live="off">
@@ -37,7 +37,7 @@ export default function Page() {
             </p>
             <p className="lead" data-in>{company.intro}</p>
             <div className="cta" data-in>
-              <a href="#contact" className="btn" data-magnetic>Contact Us</a>
+              <a href="#contact" className="btn" data-magnetic><span className="btn-label">Contact Us</span></a>
               <a href="#services" className="btn btn-ghost" data-magnetic>Our Services <span aria-hidden="true">→</span></a>
             </div>
           </div>
@@ -92,13 +92,13 @@ export default function Page() {
               <ul className="triad" data-reveal>
                 <li><b>Cost</b></li><li><b>Quality</b></li><li><b>Time</b></li>
               </ul>
-              <div data-reveal><a href="#contact" className="btn" data-magnetic>Contact Us</a></div>
+              <div data-reveal><a href="#contact" className="btn" data-magnetic><span className="btn-label">Contact Us</span></a></div>
             </div>
           </div>
         </section>
 
         {/* ───────── OWNER ───────── */}
-        <OwnerCard />
+        <Owners />
 
         {/* ───────── SERVICES · pinned horizontal ───────── */}
         <section className="h-section" id="services">

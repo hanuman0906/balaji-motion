@@ -9,7 +9,7 @@
    Balaji's own photos from balajidefence.in (public/images/balaji-originals/)
    are already used for the About, Services and Gallery slots. To replace one,
    drop your file into public/images/ and change that slot's `src`.
-   Slots with no file (hero, band, why-us, owner) show a placeholder.
+   Slots with no file (hero, band, why-us) show a placeholder.
    ───────────────────────────────────────────────────────────────────── */
 
 export type ImageSlot = {
@@ -30,7 +30,8 @@ export const images = {
 
   "about-workshop": { src: "/images/balaji-originals/fabrication-2.jpg", size: [1200, 1380], label: "Workshop image", where: "About section, tall frame with reveal mask" },
 
-  "owner-love-sangha": { src: "/images/owner-love-sangha.jpg", size: [1024, 644], label: "Owner portrait", where: "“Meet the Owner” card (Love Sangha) — shown in a 4:4.5 portrait crop, so keep the face centred", position: "48% 30%" },
+  "owner-love-sangha": { src: "/images/owner-love-sangha.jpg", size: [1024, 644], label: "Owner portrait", where: "“Meet the Owners” card 1 (Love Sangha) — shown in a 4:4.5 portrait crop, so keep the face centred", position: "48% 30%" },
+  "owner-sujata-ingle": { src: "/images/owner-sujata-ingle.jpg", size: [1024, 634], label: "Owner portrait", where: "“Meet the Owners” card 2 (Sujata Ingle) — shown in a 4:4.5 portrait crop, so keep the face centred", position: "50% 30%" },
 
   "service-laser": { src: "/images/balaji-originals/laser-cutting-1.jpg", size: [1200, 930], label: "Laser Cutting", where: "Services carousel card 1" },
   "service-bending": { src: "/images/balaji-originals/cnc-bending-1.jpg", size: [1200, 930], label: "CNC Bending", where: "Services carousel card 2" },

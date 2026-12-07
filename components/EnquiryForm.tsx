@@ -37,7 +37,7 @@ export default function EnquiryForm() {
       </div>
       <label>Quantity / Volume<input name="qty" /></label>
       <label>Project Details *<textarea name="details" rows={4} required /></label>
-      <button className="btn" type="submit" data-magnetic>Submit Enquiry</button>
+      <button className="btn" type="submit" data-magnetic><span className="btn-label">Submit Enquiry</span></button>
       {sent && <p className="note" role="status">Your email app should open with the enquiry ready to send to {company.email}.</p>}
     </form>
   );

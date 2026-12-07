@@ -4,17 +4,19 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Slot from "./Slot";
 import Split from "./Split";
-import { company, owner } from "@/lib/content";
+import { company, owners } from "@/lib/content";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* "Meet the Owner": a 3D-tilting portrait card.
+/* "Meet the Owners": one 3D-tilting portrait card per owner.
    - mouse: tilt + glare follow the pointer, photo shifts opposite (parallax depth)
    - touch: gentle auto-float, plus tilt while dragging horizontally
    - scroll: mask reveal (handled by Motion's [data-mask]) + a one-off light sweep
    - decorative orbit rings echo the hero gears
-   - reduced motion: static card */
-export default function OwnerCard() {
+   - reduced motion: static cards */
+type Owner = (typeof owners)[number];
+
+function Person({ o, delay }: { o: Owner; delay: number }) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -61,50 +63,64 @@ export default function OwnerCard() {
         const up = () => { down = false; rest(); };
         card.addEventListener("pointerup", up);
         card.addEventListener("pointercancel", up);
-        const float = gsap.to(tilt, { y: -8, rotation: 0.7, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true });
+        const float = gsap.to(tilt, { y: -8, rotation: 0.7, duration: 3.2 + delay, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true });
         ScrollTrigger.create({ trigger: card, start: "top bottom", end: "bottom top", onToggle: (s) => (s.isActive ? float.play() : float.pause()) });
       }
 
       // light sweep once the photo has revealed
-      gsap.fromTo(sweep, { xPercent: -130 }, { xPercent: 130, duration: 1.6, ease: "power2.inOut", delay: 0.9, scrollTrigger: { trigger: card, start: "top 80%", once: true } });
+      gsap.fromTo(sweep, { xPercent: -130 }, { xPercent: 130, duration: 1.6, ease: "power2.inOut", delay: 0.9 + delay, scrollTrigger: { trigger: card, start: "top 80%", once: true } });
 
       // orbit rings drift with scroll as well as on their own
       gsap.to(".owner-orbit .ring-a", { rotation: 140, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
       gsap.to(".owner-orbit .ring-b", { rotation: -200, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
     }, el);
     return () => ctx.revert();
-  }, []);
+  }, [delay]);
 
   return (
-    <section className="section owner" id="owner" ref={root} aria-labelledby="owner-name">
-      <div className="wrap owner-grid">
-        <div className="owner-stage">
-          <div className="owner-orbit" aria-hidden="true">
-            <svg viewBox="0 0 400 400" className="ring ring-a"><circle cx="200" cy="200" r="190" /><circle cx="200" cy="10" r="5" className="dot" /></svg>
-            <svg viewBox="0 0 400 400" className="ring ring-b"><circle cx="200" cy="200" r="168" /><circle cx="368" cy="200" r="4" className="dot gold" /></svg>
-          </div>
-          <div className="owner-card" data-reveal>
-            <div className="owner-tilt">
-              <div className="owner-border" aria-hidden="true" />
-              <div className="owner-photo" data-mask>
-                <Slot name="owner-love-sangha" alt={`${owner.name}, ${owner.title}`} />
-                <div className="owner-shade" aria-hidden="true" />
-                <div className="owner-sweep" aria-hidden="true" />
-              </div>
-              <div className="owner-glare" aria-hidden="true" />
-              <div className="owner-chip" aria-hidden="true"><i /> Owner</div>
+    <article className="owner-person" ref={root} aria-labelledby={`owner-${o.slot}`}>
+      <div className="owner-stage">
+        <div className="owner-orbit" aria-hidden="true">
+          <svg viewBox="0 0 400 400" className="ring ring-a"><circle cx="200" cy="200" r="190" /><circle cx="200" cy="10" r="5" className="dot" /></svg>
+          <svg viewBox="0 0 400 400" className="ring ring-b"><circle cx="200" cy="200" r="168" /><circle cx="368" cy="200" r="4" className="dot gold" /></svg>
+        </div>
+        <div className="owner-card" data-reveal data-delay={delay}>
+          <div className="owner-tilt">
+            <div className="owner-border" aria-hidden="true" />
+            <div className="owner-photo" data-mask>
+              <Slot name={o.slot} alt={o.title ? `${o.name}, ${o.title}` : `${o.name}, owner`} />
+              <div className="owner-shade" aria-hidden="true" />
+              <div className="owner-sweep" aria-hidden="true" />
             </div>
+            <div className="owner-glare" aria-hidden="true" />
+            <div className="owner-chip" aria-hidden="true"><i /> Owner</div>
           </div>
         </div>
+      </div>
+      <div className="owner-copy">
+        <h3 className="owner-name" id={`owner-${o.slot}`}><Split text={o.name} /></h3>
+        {o.title && <p className="owner-title" data-reveal data-delay={delay + 0.15}>{o.title}</p>}
+      </div>
+    </article>
+  );
+}
 
-        <div className="owner-copy">
-          <p className="eyebrow" data-reveal>Meet the Owner</p>
-          <h2 className="h2 owner-name" id="owner-name"><Split text={owner.name} /></h2>
-          <p className="owner-title" data-reveal data-delay="0.15">{owner.title}</p>
-          <div className="owner-links" data-reveal data-delay="0.25">
-            <a href={`mailto:${company.email}`} className="btn" data-magnetic>Email {owner.name.split(" ")[0]}</a>
-            <a href={company.phoneHref} className="btn btn-ghost" data-magnetic>{company.phone}</a>
+export default function Owners() {
+  return (
+    <section className="section owner" id="owner" aria-labelledby="owners-title">
+      <div className="wrap">
+        <div className="owners-head">
+          <div>
+            <p className="eyebrow" data-reveal>Owners</p>
+            <h2 className="h2" id="owners-title"><Split text="Meet the Owners" /></h2>
           </div>
+          <div className="owner-links" data-reveal data-delay="0.2">
+            <a href={`mailto:${company.email}`} className="btn" data-magnetic><span className="btn-label">Email Us</span></a>
+            <a href={company.phoneHref} className="btn btn-ghost" data-magnetic><span className="btn-label">{company.phone}</span></a>
+          </div>
+        </div>
+        <div className="owner-grid">
+          {owners.map((o, i) => (<Person key={o.slot} o={o} delay={i * 0.25} />))}
         </div>
       </div>
     </section>
